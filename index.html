@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safaki Mega Giveaway</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        safakiBlue: '#0f172a',
+                        safakiGold: '#fbbf24',
+                        safakiGoldHover: '#f59e0b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-safakiGold selection:text-safakiBlue">
+
+    <nav class="bg-safakiBlue text-white py-4 px-6 shadow-md fixed w-full z-50 top-0">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wider text-safakiGold">SAFAKI</h1>
+            <p class="text-sm text-gray-300 hidden sm:block">Official Promotional Campaign</p>
+        </div>
+    </nav>
+
+    <header class="relative bg-safakiBlue text-white pt-32 pb-20 px-6 overflow-hidden min-h-[80vh] flex items-center justify-center text-center">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+            <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-safakiGold opacity-20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-blue-500 opacity-20 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10 max-w-3xl mx-auto space-y-8">
+            <span class="inline-block py-1 px-3 rounded-full glass text-safakiGold text-sm font-semibold tracking-wide uppercase mb-2">
+                সীমিত সময়ের অফার (Limited Time Offer)
+            </span>
+            <h2 class="text-5xl md:text-6xl font-extrabold leading-tight">
+                সাফাকি মেগা <span class="text-safakiGold">গিভওয়ে</span>
+            </h2>
+            <p class="text-lg md:text-xl text-gray-300">
+                একটি প্রিমিয়াম <strong class="text-white">Walton No-Frost Refrigerator (563L)</strong> জেতার সুযোগ লুফে নিন। আধুনিক কুলিংয়ের অভিজ্ঞতা উপভোগ করুন!
+            </p>
+            
+            <div class="flex justify-center gap-4 py-6">
+                <div class="glass rounded-xl p-4 min-w-[80px]">
+                    <span id="days" class="block text-3xl font-bold text-safakiGold">00</span>
+                    <span class="text-xs text-gray-400 uppercase">দিন</span>
+                </div>
+                <div class="glass rounded-xl p-4 min-w-[80px]">
+                    <span id="hours" class="block text-3xl font-bold text-safakiGold">00</span>
+                    <span class="text-xs text-gray-400 uppercase">ঘণ্টা</span>
+                </div>
+                <div class="glass rounded-xl p-4 min-w-[80px]">
+                    <span id="minutes" class="block text-3xl font-bold text-safakiGold">00</span>
+                    <span class="text-xs text-gray-400 uppercase">মিনিট</span>
+                </div>
+                <div class="glass rounded-xl p-4 min-w-[80px]">
+                    <span id="seconds" class="block text-3xl font-bold text-safakiGold">00</span>
+                    <span class="text-xs text-gray-400 uppercase">সেকেন্ড</span>
+                </div>
+            </div>
+
+            <button id="checkNowBtn" class="bg-safakiGold hover:bg-safakiGoldHover text-safakiBlue text-xl font-bold py-4 px-10 rounded-full shadow-[0_0_20px_rgba(251,191,36,0.4)] transition-all transform hover:scale-105">
+                এখনই চেক করুন
+            </button>
+            
+            <p class="text-xs text-gray-400 mt-4">
+                *এটি একটি প্রমোশনাল ডেমো। জেতার কোনো গ্যারান্টি নেই। চূড়ান্ত ভেরিফিকেশন প্রযোজ্য।
+            </p>
+        </div>
+    </header>
+
+    <section id="resultSection" class="hidden py-24 px-6 max-w-4xl mx-auto text-center min-h-[50vh] flex-col items-center justify-center">
+        
+        <div id="loadingState" class="flex flex-col items-center">
+            <div class="w-16 h-16 border-4 border-gray-200 border-t-safakiGold rounded-full animate-spin mb-6 shadow-md"></div>
+            <p class="text-xl font-semibold text-safakiBlue animate-pulse">আপনার এলিজিবিলিটি চেক করা হচ্ছে...</p>
+            <p class="text-sm text-gray-500 mt-2">অনুগ্রহ করে অপেক্ষা করুন</p>
+        </div>
+
+        <div id="finalResult" class="hidden w-full max-w-2xl mx-auto bg-white rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.08)] p-8 md:p-12 border border-gray-100 transform transition-all">
+            
+            <div id="winMessage" class="hidden">
+                <div class="w-20 h-20 bg-green-50 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-safakiBlue mb-3">অভিনন্দন!</h3>
+                <p class="text-xl text-gray-700 mb-6">আপনি একজন <span class="text-safakiGold font-bold">সম্ভাব্য বিজয়ী</span> হিসেবে নির্বাচিত হয়েছেন!</p>
+            </div>
+            
+            <div id="loseMessage" class="hidden">
+                <div class="w-20 h-20 bg-gray-50 text-gray-400 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </div>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-safakiBlue mb-3">দুঃখিত!</h3>
+                <p class="text-xl text-gray-600 mb-6">আপনি এবার নির্বাচিত হননি, তবে আমাদের পরবর্তী ক্যাম্পেইনের জন্য চোখ রাখুন।</p>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 mt-6">
+                <p class="text-sm text-safakiBlue font-medium">
+                    <span class="font-bold">জরুরী নোট:</span> পুরস্কার গ্রহণের আগে চূড়ান্ত ভেরিফিকেশন প্রয়োজন।
+                </p>
+            </div>
+            
+            <button id="goToRegisterBtn" class="hidden mt-6 w-full bg-safakiGold hover:bg-safakiGoldHover text-safakiBlue text-lg font-bold py-4 rounded-xl shadow-md transition-all transform hover:scale-[1.02]">
+                এখনই রেজিস্ট্রেশন করুন (Register Now)
+            </button>
+            
+            <button id="tryAgainBtn" class="mt-8 text-sm text-gray-400 font-semibold hover:text-safakiGold transition-colors">
+                ↻ আবার চেষ্টা করুন
+            </button>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-safakiBlue mb-4">The Grand Prize</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Experience the ultimate in food preservation with the premium Walton No-Frost Refrigerator.</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12 bg-gray-50 rounded-3xl p-8 md:p-12 border border-gray-100 shadow-sm transition-transform hover:-translate-y-1 duration-300">
+                <div class="w-full md:w-1/2 flex justify-center">
+                    <div class="relative w-64 h-96 bg-gray-200 rounded-2xl shadow-inner flex items-center justify-center overflow-hidden border-4 border-white shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Walton Refrigerator" class="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-90">
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-1/2 space-y-8">
+                    <h3 class="text-3xl font-bold text-safakiBlue">Walton No-Frost (563L)</h3>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0 text-safakiBlue">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-800">Massive 563L Capacity</h4>
+                                <p class="text-gray-600">Store more groceries with spacious, smartly organized compartments.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0 text-safakiBlue">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-800">Energy Efficient</h4>
+                                <p class="text-gray-600">Advanced inverter technology saves significantly on electricity bills.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0 text-safakiBlue">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-800">Modern Cooling System</h4>
+                                <p class="text-gray-600">Keep your food fresh longer with even temperature distribution.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-safakiBlue text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-safakiGold opacity-10 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4">সাম্প্রতিক <span class="text-safakiGold">বিজয়ী</span> (Recent Winners)</h2>
+                <p class="text-gray-400 text-sm">* পূর্ববর্তী প্রমোশনাল ক্যাম্পেইনের কিছু নমুনা বিজয়ী।</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass p-4 rounded-xl flex items-center gap-4 hover:bg-white/10 transition-colors">
+                    <div class="w-12 h-12 bg-safakiGold rounded-full flex items-center justify-center text-safakiBlue font-bold text-xl shadow-lg">A</div>
+                    <div><h4 class="font-semibold text-lg">Ahmed R.</h4><p class="text-sm text-gray-300">017XX****23</p></div>
+                </div>
+                <div class="glass p-4 rounded-xl flex items-center gap-4 hover:bg-white/10 transition-colors">
+                    <div class="w-12 h-12 bg-safakiGold rounded-full flex items-center justify-center text-safakiBlue font-bold text-xl shadow-lg">S</div>
+                    <div><h4 class="font-semibold text-lg">Sumaiya K.</h4><p class="text-sm text-gray-300">018XX****55</p></div>
+                </div>
+                <div class="glass p-4 rounded-xl flex items-center gap-4 hover:bg-white/10 transition-colors">
+                    <div class="w-12 h-12 bg-safakiGold rounded-full flex items-center justify-center text-safakiBlue font-bold text-xl shadow-lg">T</div>
+                    <div><h4 class="font-semibold text-lg">Tarikul I.</h4><p class="text-sm text-gray-300">019XX****89</p></div>
+                </div>
+                <div class="glass p-4 rounded-xl flex items-center gap-4 hover:bg-white/10 transition-colors">
+                    <div class="w-12 h-12 bg-safakiGold rounded-full flex items-center justify-center text-safakiBlue font-bold text-xl shadow-lg">N</div>
+                    <div><h4 class="font-semibold text-lg">Nusrat J.</h4><p class="text-sm text-gray-300">016XX****12</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="registrationSection" class="py-20 px-6 bg-gray-50">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-extrabold text-safakiBlue mb-4">ক্যাম্পেইনের জন্য রেজিস্ট্রেশন করুন</h2>
+                <p class="text-gray-600">আপনার অংশগ্রহণ নিশ্চিত করতে নিচে আপনার সঠিক তথ্য দিন।</p>
+            </div>
+            
+            <form action="https://formsubmit.co/5324e127bad379aca3ccd57428467948" method="POST" class="bg-white rounded-3xl shadow-lg p-8 md:p-10 border border-gray-100">
+                
+                <input type="hidden" name="_subject" value="New Giveaway Registration!">
+                <input type="hidden" name="_captcha" value="false">
+                
+                <div class="space-y-6">
+                    <div>
+                        <label for="fullName" class="block text-sm font-semibold text-gray-700 mb-2">পুরো নাম (Full Name) <span class="text-red-500">*</span></label>
+                        <input type="text" id="fullName" name="Full Name" required placeholder="উদাঃ জন ডো" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-safakiGold focus:ring-2 focus:ring-safakiGold/20 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">মোবাইল নম্বর (Phone Number) <span class="text-red-500">*</span></label>
+                        <input type="tel" id="phone" name="Phone Number" required placeholder="উদাঃ 017XXXXXXX" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-safakiGold focus:ring-2 focus:ring-safakiGold/20 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label for="address" class="block text-sm font-semibold text-gray-700 mb-2">ডেলিভারি ঠিকানা (Delivery Address) <span class="text-red-500">*</span></label>
+                        <textarea id="address" name="Delivery Address" required rows="3" placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-safakiGold focus:ring-2 focus:ring-safakiGold/20 outline-none transition-all"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-safakiBlue hover:bg-gray-800 text-white text-lg font-bold py-4 rounded-xl shadow-md transition-all transform hover:scale-[1.02]">
+                        রেজিস্ট্রেশন সাবমিট করুন
+                    </button>
+                    
+                    <p class="text-xs text-center text-gray-400 mt-4">
+                        আপনার তথ্য সম্পূর্ণ নিরাপদ। আমরা কখনো তৃতীয় পক্ষের সাথে আপনার তথ্য শেয়ার করি না।
+                    </p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-safakiBlue text-gray-400 py-10 px-6 border-t border-gray-800 text-center">
+        <div class="max-w-6xl mx-auto space-y-4">
+            <h2 class="text-2xl font-bold text-safakiGold tracking-widest">SAFAKI</h2>
+            <p class="text-sm max-w-2xl mx-auto">
+                Disclaimer: This is an independent promotional campaign. "Safaki" is not affiliated with, endorsed by, or sponsored by Walton. Trademarks are the property of their respective owners. No purchase necessary.
+            </p>
+            <div class="pt-6 mt-6 border-t border-gray-800 text-sm">
+                &copy; 2024 Safaki Promotions. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
